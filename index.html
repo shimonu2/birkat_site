@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ברכת הים - Birkat Hayam</title>
+  <script>
+    (function () {
+      var isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent);
+      var isMobileWidth = window.innerWidth <= 768;
+
+      if (!isMobileUA && !isMobileWidth) {
+        return;
+      }
+
+      function withTrailingSlash(url) {
+        return /\/$/.test(url) || /\.html?([?#].*)?$/.test(url) ? url : url + '/';
+      }
+
+      var candidates = [
+        new URL('/mobile/mobile_index.html', window.location.origin),
+        new URL('mobile/mobile_index.html', withTrailingSlash(window.location.href)),
+      ];
+
+      function canLoad(url) {
+        return fetch(url.href, { method: 'HEAD', cache: 'no-store' })
+          .then(function (response) {
+            return response.ok;
+          })
+          .catch(function () {
+            return false;
+          });
+      }
+
+      (async function () {
+        for (var i = 0; i < candidates.length; i += 1) {
+          var candidate = candidates[i];
+          if (window.location.pathname === candidate.pathname) {
+            return;
+          }
+          if (await canLoad(candidate)) {
+            window.location.replace(candidate.href);
+            return;
+          }
+        }
+      })();
+    })();
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

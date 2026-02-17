@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ברכת הים - Mobile</title>
+  <link rel="stylesheet" href="./mobile_style.css" />
+</head>
+<body>
+  <main class="mobile-app">
+    <header class="hero">
+      <p class="eyebrow">ברכת הים</p>
+      <h1>דגים טריים עד הבית</h1>
+      <p class="subtitle">ממשק מובייל ייעודי להזמנה מהירה ונוחה</p>
+    </header>
+
+    <section class="actions" aria-label="quick actions">
+      <button class="cta primary" id="load-products-btn" type="button">צפייה במוצרים</button>
+      <a class="cta secondary" href="tel:+972000000000">שיחה מהירה</a>
+    </section>
+
+    <section class="status" id="status" aria-live="polite">טוען נתונים...</section>
+
+    <section class="product-list" id="product-list" aria-label="products"></section>
+  </main>
+
+  <script type="module" src="./mobile_script.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+services:
+  frontend:
+    image: "${DOCKER_REPO:-shimonuziel}/birkat-frontend:${BIRKAT_TAG:-latest}"
+    container_name: birkat-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-5174}:80"
+    environment:
+      TZ: "${TZ:-Asia/Jerusalem}"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    networks:
+      - birkat-network
+
+networks:
+  birkat-network:
+    external: true
+    name: "${NETWORK_NAME:-birkat-network}"
